@@ -25,7 +25,7 @@
     "react-dom": "^19.3.1",
     "taze": "^21.3.0",
     "ts-node": "^10.9.2",
-    "typescript": "^7.0.2"
+    "typescript": "^7.1.2"
   },
   "authors": {
     "name": "Rocket Pool Protocol",
