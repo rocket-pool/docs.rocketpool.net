@@ -5,7 +5,7 @@ import { Tab, Tabs } from "@rspress/core/theme";
 ::: tip NOTE
 This page is the **offline / online prune** path for `geth` and `nethermind` (`rocketpool service prune-eth1`).
 
-The usual way to keep disk use in check is **Rolling History Expiry** (the default Pruning Mode). Nethermind, Besu, Reth, and Erigon drop bodies and receipts older than about one year; Geth uses pre-Prague history expiry instead. See [Execution Client History Expiry](./maintenance/history-expiry).
+The usual way to keep disk use in check is **Rolling History Expiry** (the default Pruning Mode). Nethermind, Besu, Reth, and Erigon drop bodies and receipts older than about one year; Ethrex keeps history back to a fixed cutoff block about one year old; Geth uses pre-Prague history expiry instead. See [Execution Client History Expiry](./maintenance/history-expiry).
 
 :::
 

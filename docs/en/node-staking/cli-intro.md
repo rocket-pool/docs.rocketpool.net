@@ -157,6 +157,27 @@ Measuring the volumes can take a while on a node with a large database, so the l
 These two commands you are already familiar with.
 They simply start all of the Rocket Pool containers, or stop them.
 
+You can also pass one or more service names to act on individual containers without affecting the rest of the stack.
+For example, to restart only your Consensus client:
+
+```shell
+rocketpool service stop eth2
+rocketpool service start eth2
+```
+
+The service names are the ones shown in the `SERVICE` column of `rocketpool service status`, such as `eth1`, `eth2`, `validator`, `node`, `watchtower`, `prometheus`, and `grafana`.
+You can also use these aliases:
+
+- `ec`, `el`, or `execution` for `eth1`
+- `cc`, `cl`, `bc`, `bn`, `beacon`, or `consensus` for `eth2`
+- `vc` for `validator`
+
+When you name services, `stop` asks you to confirm that you want to pause those services instead of the whole stack.
+A partial `start` is refused in two cases, and the error tells you to run `rocketpool service start` without service names first:
+
+- Right after a Smart Node upgrade, because the latest defaults (such as container versions) have to be applied to every service at once.
+- When the IPv6 setting in your configuration no longer matches the live Docker network, because applying it recreates the network and every Rocket Pool container.
+
 ::: tip
 The `pause` command does the same thing as `stop`.
 It's just left over as a legacy command from earlier versions of Rocket Pool.
