@@ -52,6 +52,18 @@ Is your favorite notification missing? The Rocket Pool team is actively looking 
 
 The Rocket Pool TUI provides a user-friendly interface for managing your alerts. You can access this functionality through the "Monitoring / Alerting" page. This interface allows you to View a list of all configured alerts and Enable or disable individual alerts based on your preference.
 
+## Clock Drift Alert
+
+An inaccurate system clock can cause missed attestations and proposals. To help you catch this, the Smart Node measures how far your system clock is from the time reported by a set of NTP servers and exports the result as the `rocketpool_node_clock_diff_ms` metric. A positive value means your clock is behind the NTP server. It also exports `rocketpool_node_clock_diff_rtt_ms`, the round-trip time of each NTP query.
+
+The `ClockDrift` alert fires when your clock has been off by more than 200 ms for 15 minutes, compared to every configured NTP server. For each server, the check subtracts half of the round-trip time from the measured offset, and it then takes the smallest result across all servers, so a single bad server or a slow network path cannot trigger the alert on its own. Like the other alerts, `ClockDrift` is enabled by default and can be turned off on the "Monitoring / Alerting" page. The measurement and the alert require the metrics system to be enabled.
+
+You can choose which NTP servers are used with the **Clock Diff NTP Servers** setting, in the **Smart Node and TX Fees** category of `rocketpool service config`. Enter a comma-separated list of servers, each as a host or `host:port`. The default is `time.cloudflare.com,time.google.com,pool.ntp.org`. Leave the setting blank to disable the measurement.
+
+::: tip NOTE
+This measurement does not change your system clock. If you receive a `ClockDrift` alert, check that your system's time synchronization service (such as chrony, ntpd, or systemd-timesyncd) is running and can reach its time servers, for example with `timedatectl status` or `chronyc tracking`.
+:::
+
 ## Advanced Configuration
 
 ::: warning NOTE

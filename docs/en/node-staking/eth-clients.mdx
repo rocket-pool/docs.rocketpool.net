@@ -47,7 +47,7 @@ The options below help to describe each client so you can make an informed decis
 
 ## Execution Clients
 
-Rocket Pool supports five Execution clients: **Geth**, **Besu**, **Nethermind**, **Reth**, and **Erigon**.
+Rocket Pool supports six Execution clients: **Geth**, **Besu**, **Nethermind**, **Reth**, **Erigon**, and **Ethrex**.
 
 Running an Execution client involves storing a copy of the Execution layer blockchain on your machine.
 It interacts via peer-to-peer communications with other EC nodes to record and verify new blocks and transactions.
@@ -124,6 +124,20 @@ In the Settings Manager, Erigon exposes a **Torrent Port** (default `42069`, TCP
 Erigon supports **Rolling History Expiry** (drop bodies and receipts older than about one year). It does **not** support pre-merge-only History Expiry; if you pick that mode, it keeps remaining block history with full-mode state pruning. If you run it as a **full node**, it keeps receipts.
 
 Like the other clients, RAM needs are flexible and disk quality matters. Open the torrent and P2P ports in your router (and host firewall) the same way you would for Geth's `30303`.
+
+### Ethrex
+
+[Ethrex](https://ethrex.xyz/) is an Execution client written in [Rust](https://www.rust-lang.org/) by LambdaClass. It aims to be a minimalist, fast, and modular implementation of the Ethereum protocol.
+
+The Smart Node offers Ethrex on Mainnet and Hoodi. The `Random Client` option never picks Ethrex, so if you want to run it, select it yourself.
+
+On `linux/amd64`, Ethrex requires a CPU that supports x86-64-v3 (AVX2). `linux/arm64` is also supported.
+Ethrex requires **at least 16 GB of RAM** to run smoothly, and 32 GB is recommended.
+
+Ethrex does not support **Archive** mode. If you select it, the Smart Node reports a configuration error and Ethrex will not start.
+Ethrex has no offline prune step, so `rocketpool service prune-eth1` does nothing for it. If you change its Pruning Mode and want to reclaim history it already stored, resync it with `rocketpool service resync-eth1`.
+
+Like the other clients, open its P2P port (default `30303`, TCP and UDP) in your router and host firewall.
 
 ### Client Comparison Table
 

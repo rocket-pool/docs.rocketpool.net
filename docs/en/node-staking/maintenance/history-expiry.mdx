@@ -4,13 +4,13 @@ import { Tab, Tabs } from "@rspress/core/theme";
 
 Execution clients can drop old block bodies and receipts so the chain data stays a manageable size. The Smart Node **Pruning Mode** setting (Execution Client → Pruning Mode) controls this.
 
-**Rolling History Expiry** is the default. Nethermind, Besu, Reth, and Erigon drop bodies and receipts older than about one year. Geth does not implement that mode yet and uses pre-Prague history expiry instead.
+**Rolling History Expiry** is the default. Nethermind, Besu, Reth, and Erigon drop bodies and receipts older than about one year. Ethrex does not yet support dynamic rolling expiry; instead, it keeps history back to a fixed cutoff block about one year old, which the Smart Node updates periodically. Geth does not implement that mode yet and uses pre-Prague history expiry instead.
 
 The other choices:
 
 - **History Expiry** — drop _pre-merge_ bodies and receipts only (partial [EIP-4444](https://eips.ethereum.org/EIPS/eip-4444) expiry). Erigon does not support pre-merge-only expiry.
 - **Full node** — keep the usual full-node data, including bodies and receipts. Erigon full-node mode keeps receipts.
-- **Archive** — keep history and historical state (which requires much more disk).
+- **Archive** — keep history and historical state (which requires much more disk). Ethrex does not support Archive mode.
 
 Feel free to read this overview of partial history expiry: https://blog.ethereum.org/2025/07/08/partial-history-exp
 
@@ -18,7 +18,7 @@ Feel free to read this overview of partial history expiry: https://blog.ethereum
 
 New installs already use Rolling History Expiry. If you previously picked a different Pruning Mode, select **Rolling History Expiry** in the TUI and **resync** the Execution client for it to take effect.
 
-- **Nethermind, Reth and Erigon** — resync after changing the mode (`rocketpool service resync-eth1`).
+- **Nethermind, Reth, Erigon and Ethrex** — resync after changing the mode (`rocketpool service resync-eth1`).
 - **Geth** — prune with `rocketpool service prune-eth1` or resync; Geth still uses pre-Prague expiry rather than one-year rolling expiry.
 - **Besu** — stays online.
 
@@ -145,6 +145,29 @@ From this point on, the steps differ depending on which Execution client you're 
 
         You're all set! The node will drop bodies and receipts older than about one year.
         We recommend using the Rescue Node while resyncing and monitoring the progress using the following command.
+        ```shell
+        rocketpool service logs eth1
+        ```
+
+    </Tab>
+
+    <Tab label="Ethrex">
+        Ethrex has no offline prune step. If you changed the Pruning Mode and want to reclaim history that Ethrex already stored, resync your Execution client after saving
+        the setting and restarting your `eth1` container.
+
+        ::: warning WARNING
+        If you don't have a fallback node configured, your node will stop validating during a resync. A fallback node will
+        allow your primary node to continue attesting and proposing blocks during a resync. Click [here](/en/node-staking/fallback)
+        to learn how to configure a fallback node.
+        :::
+
+        Use the following command to resync your Execution client:
+        ```shell
+        rocketpool service resync-eth1
+        ```
+
+        You're all set!
+        We recommend monitoring the progress using the following command.
         ```shell
         rocketpool service logs eth1
         ```
